@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Система учёта заявок на строительно-монтажные работы">
+  <title>Учет СМР — Global Welding</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="light">
+
+<nav class="fixed top-0 left-0 right-0 z-50 bg-gradient-to-r from-emerald-700 to-teal-600 shadow-lg">
+  <div class="container flex items-center justify-between h-16 md:h-20 px-6">
+    <div class="logo text-2xl md:text-3xl font-extrabold text-white tracking-tight">
+      Global Welding
+    </div>
+    <div class="nav-links hidden md:flex items-center gap-3 lg:gap-6" id="navLinks">
+      <!-- ссылки заполняются из script.js -->
+    </div>
+    <button id="theme-toggle" class="theme-btn text-2xl text-white hover:text-yellow-300 transition" title="Сменить тему">
+      <i class="fas fa-moon"></i>
+    </button>
+    <!-- мобильное меню (пока заглушка) -->
+    <button class="md:hidden text-2xl text-white">
+      <i class="fas fa-bars"></i>
+    </button>
+  </div>
+</nav>
+
+<main class="pt-16 md:pt-20">
+  <!-- Главная -->
+  <div id="page-home" class="page active">
+    <!-- Hero — максимально высокий -->
+    <div class="hero relative min-h-[calc(100vh-4rem)] md:min-h-[calc(100vh-5rem)] flex items-center justify-center text-center text-white"
+         style="background: linear-gradient(rgba(0,0,0,0.40), rgba(0,0,0,0.60)),
+                url('1.jpg') center/cover no-repeat;">
+     
+      <div class="container relative z-10 px-6 py-12 md:py-0 max-w-6xl">
+        <h1 class="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-extrabold mb-6 drop-shadow-2xl tracking-tight" style="color: #ffffff;">
+          Global Welding
+        </h1>
+        <p class="text-xl sm:text-2xl md:text-3xl lg:text-4xl mb-8 font-light drop-shadow-lg">
+          Система учёта заявок на строительно-монтажные работы
+        </p>
+        <p class="text-lg md:text-xl lg:text-2xl mb-12 max-w-4xl mx-auto opacity-95 drop-shadow-md">
+          Фундамент · Электрика · Вентиляция · Отделка · Сантехника<br>
+          Профессионально · Под ключ · С гарантией качества
+        </p>
+        <a href="#" onclick="showPage('page-apply')"
+           class="inline-block bg-gradient-to-r from-emerald-500 to-teal-400 
+                  hover:from-emerald-600 hover:to-teal-500 
+                  text-white font-bold text-xl lg:text-2xl px-14 py-6 rounded-full shadow-2xl 
+                  transform hover:scale-105 transition-all duration-300 border-2 border-white/40">
+          Оставить заявку →
+        </a>
+      </div>
+    </div>
+    <!-- Ключевые направления -->
+    <div class="container py-16 md:py-24">
+      <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold mb-12 text-center text-gray-800">
+        Наши ключевые направления
+      </h2>
+      <div class="card-grid">
+        <div class="card"><i class="fas fa-hard-hat"></i><h3>Фундаментные работы</h3><p>От монолитных фундаментов до свайных.</p></div>
+        <div class="card"><i class="fas fa-plug"></i><h3>Электромонтаж</h3><p>Разводка, щитки, освещение и умный дом.</p></div>
+        <div class="card"><i class="fas fa-fan"></i><h3>Вентиляция и кондиционирование</h3><p>Приточно-вытяжные системы, рекуператоры.</p></div>
+        <div class="card"><i class="fas fa-tools"></i><h3>Ремонт и отделка</h3><p>Комплексный ремонт с экологичными материалами.</p></div>
+      </div>
+    </div>
+    <!-- Почему мы -->
+    <div class="bg-gradient-to-b from-gray-50 to-white py-16 md:py-20">
+      <div class="container">
+        <h2 class="text-3xl md:text-4xl font-bold mb-12 text-center text-gray-800">
+          Почему выбирают нас?
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10">
+          <div class="text-center p-8 bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all">
+            <i class="fas fa-check-circle text-6xl text-emerald-600 mb-6"></i>
+            <h3 class="text-2xl font-bold mb-4">Гарантия качества</h3>
+            <p class="text-gray-600">До 5 лет на работы и материалы. Сертифицированные специалисты.</p>
+          </div>
+          <div class="text-center p-8 bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all">
+            <i class="fas fa-clock text-6xl text-emerald-600 mb-6"></i>
+            <h3 class="text-2xl font-bold mb-4">Соблюдение сроков</h3>
+            <p class="text-gray-600">Фиксированные даты в договоре с штрафами за задержки.</p>
+          </div>
+          <div class="text-center p-8 bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all">
+            <i class="fas fa-users text-6xl text-emerald-600 mb-6"></i>
+            <h3 class="text-2xl font-bold mb-4">Опытная команда</h3>
+            <p class="text-gray-600">Более 10 лет на рынке. Сотни завершённых проектов.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Контакты компании -->
+    <div class="container py-16 md:py-20 bg-gradient-to-b from-white to-gray-50">
+      <h2 class="text-3xl md:text-4xl font-bold mb-10 text-center text-gray-800">
+        Контакты
+      </h2>
+      <div class="max-w-3xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 text-center md:text-left">
+        <div class="space-y-6 text-lg">
+          <p class="flex items-center justify-center md:justify-start gap-3">
+            <i class="fas fa-phone text-2xl text-emerald-600"></i>
+            +7 (495) 123-45-67
+          </p>
+          <p class="flex items-center justify-center md:justify-start gap-3">
+            <i class="fas fa-envelope text-2xl text-emerald-600"></i>
+            info@globalwelding.ru
+          </p>
+        </div>
+        <div class="space-y-6 text-lg">
+          <p class="flex items-center justify-center md:justify-start gap-3">
+            <i class="fas fa-clock text-2xl text-emerald-600"></i>
+            Пн–Пт: 9:00 – 18:00
+          </p>
+          <p class="flex items-center justify-center md:justify-start gap-3">
+            <i class="fas fa-map-marker-alt text-2xl text-emerald-600"></i>
+            г. Амурск, пр-т Мира 19
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Создать заявку -->
+  <div id="page-apply" class="page">
+    <div class="form-card">
+      <h2 style="text-align:center; margin-bottom:32px;">Оставить заявку</h2>
+      <form id="appForm">
+        <div class="form-group">
+          <label>Тип работ *</label>
+          <select id="type" required>
+            <option value="">— выберите —</option>
+            <option>Фундаментные работы</option>
+            <option>Электромонтаж</option>
+            <option>Вентиляция и кондиционирование</option>
+            <option>Ремонт и отделка</option>
+            <option>Сантехнические работы</option>
+            <option>Другое</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Адрес объекта *</label><input type="text" id="address" required placeholder="г. Москва, ул. Ленина, д. 10"></div>
+        <div class="form-group"><label>Площадь (м²)</label><input type="number" id="area" min="1" step="0.1"></div>
+        <div class="form-group">
+          <label>Желаемый бюджет (₽)</label>
+          <input type="text" id="budget" placeholder="например, 1 250 000 или 1250000">
+        </div>
+        <div class="form-group">
+          <label>Телефон для связи</label>
+          <input type="tel" id="appPhone" placeholder="+7 999 123-45-67" required>
+          <label>Удобная дата для связи</label>
+          <input type="date" id="appContactDate" required>
+          <label>Удобное время</label>
+          <input type="time" id="appContactTime" required>
+          <label>Способ связи</label>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <label><input type="checkbox" value="phone" class="contactMethod"> Телефон</label>
+            <label><input type="checkbox" value="whatsapp" class="contactMethod"> WhatsApp</label>
+            <label><input type="checkbox" value="telegram" class="contactMethod"> Telegram</label>
+          </div>
+          <label>Фото (необязательно)</label>
+          <input type="file" id="appFiles" accept="image/*" multiple>
+          <label>Подробное описание</label>
+          <textarea id="description" rows="5" maxlength="1500"></textarea>
+          <small id="desc-counter" style="display:block; text-align:right; color:#6b7280;">0/1500</small>
+        </div>
+        <button type="submit" class="btn-submit">Отправить заявку</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Вход -->
+  <div id="page-login" class="page">
+    <div class="form-card">
+      <h2 style="text-align:center; margin-bottom:2.4rem;">Вход в систему</h2>
+      <form id="loginForm">
+        <div class="form-group"><label>Email *</label><input type="email" id="email" required></div>
+        <div class="form-group">
+          <label>Пароль *</label>
+          <div style="position:relative;">
+            <input type="password" id="password" required>
+            <i class="fas fa-eye toggle-password" onclick="togglePassword('password')" 
+              style="position:absolute; right:12px; top:50%; transform:translateY(-50%); cursor:pointer;"></i>
+          </div>
+        </div>
+        <button type="submit" class="btn-submit">Войти</button>
+      </form>
+      <p style="text-align:center; margin-top:1rem;">Нет аккаунта? <a href="#" onclick="showPage('page-register')" style="color:#065f46;">Зарегистрироваться</a></p>
+    </div>
+  </div>
+
+  <!-- Регистрация -->
+  <div id="page-register" class="page">
+    <div class="form-card">
+      <h2 style="text-align:center; margin-bottom:2.4rem;">Регистрация</h2>
+      <form id="registerForm">
+        <div class="form-group"><label>Имя *</label><input type="text" id="name" required placeholder="Иван Иванов"></div>
+        <div class="form-group"><label>Email *</label><input type="email" id="reg-email" required placeholder="example@gmail.com"></div>
+        <div class="form-group">
+          <label>Пароль *</label>
+          <div style="position:relative;">
+            <input type="password" id="reg-password" required minlength="6">
+            <i class="fas fa-eye toggle-password" onclick="togglePassword('reg-password')"
+            style="position:absolute; right:12px; top:50%; transform:translateY(-50%); cursor:pointer;"></i>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Повторите пароль *</label>
+          <div style="position:relative;">
+            <input type="password" id="reg-password2" required>
+            <i class="fas fa-eye toggle-password" onclick="togglePassword('reg-password2')"
+              style="position:absolute; right:12px; top:50%; transform:translateY(-50%); cursor:pointer;"></i>
+          </div>
+        </div>
+        <button type="submit" class="btn-submit">Зарегистрироваться</button>
+      </form>
+      <p style="text-align:center; margin-top:1rem;">Уже есть аккаунт? <a href="#" onclick="showPage('page-login')" style="color:#065f46;">Войти</a></p>
+    </div>
+  </div>
+
+  <!-- Мои заявки -->
+  <div id="page-my-apps" class="page">
+    <div class="container">
+      <h1>Мои заявки</h1>
+      <div id="greeting" class="greeting"></div>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; flex-wrap:wrap; gap:10px;">
+        <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+          <input type="text" id="search-my" placeholder="Поиск по типу, адресу..." style="padding:10px 14px; border-radius:10px; border:1px solid #d1d5db; min-width:220px;">
+          <select id="status-filter-my">
+            <option value="">Все статусы</option>
+            <option value="new">Новая</option>
+            <option value="in_work">В работе</option>
+            <option value="done">Завершена</option>
+          </select>
+          <button onclick="clearFilters('my')" class="btn-refresh" style="padding:10px 16px;">Сбросить</button>
+        </div>
+        <span id="found-count-my" style="color:#4b5563; font-weight:500;">Найдено: 0</span>
+      </div>
+      <button onclick="exportToCSV('my')" style="margin-bottom:20px; padding:10px 20px; background:#065f46; color:white; border:none; border-radius:8px;">Экспорт в CSV</button>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Тип</th>
+              <th>Адрес</th>
+              <th>Площадь</th>
+              <th>Бюджет</th>
+              <th>Статус</th>
+              <th>Дата</th>
+              <th>Действия</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-my"></tbody>
+        </table>
+      </div>
+      <div id="noApps" class="no-apps" style="display:none;">
+        <i class="fas fa-folder-open"></i>
+        <p>У вас пока нет заявок</p>
+        <a href="#" onclick="showPage('page-apply')" style="color:#065f46; font-weight:500;">Создать первую заявку →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Админ-панель -->
+  <div id="page-admin" class="page">
+    <div class="container">
+      <h1>Все заявки</h1>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; flex-wrap:wrap; gap:10px;">
+        <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+          <input type="text" id="search-admin" placeholder="Поиск по типу, адресу..." style="padding:10px 14px; border-radius:10px; border:1px solid #d1d5db; min-width:220px;">
+          <input type="date" id="date-filter-admin">
+          <select id="date-sort-admin">
+            <option value="desc">Сначала новые</option>
+            <option value="asc">Сначала старые</option>
+          </select>
+          <select id="status-filter-admin">
+            <option value="">Все статусы</option>
+            <option value="new">Новая</option>
+            <option value="in_work">В работе</option>
+            <option value="done">Завершена</option>
+          </select>
+          <button onclick="clearFilters('admin')" class="btn-refresh" style="padding:10px 16px;">Сбросить</button>
+        </div>
+        <span id="found-count-admin" style="color:#4b5563; font-weight:500;">Найдено: 0</span>
+      </div>
+      <button onclick="exportToCSV('admin')" style="margin-bottom:20px; padding:10px 20px; background:#065f46; color:white; border:none; border-radius:8px;">Экспорт в CSV</button>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Клиент</th>
+              <th>Тип</th>
+              <th>Статус</th>
+              <th>Дата</th>
+              <th>Действия</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-admin"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Проекты -->
+<div id="page-projects" class="page">
+
+    <div class="max-w-7xl mx-auto px-6 text-center">
+      <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold mb-5 tracking-tight">
+        Наши реализованные проекты
+      </h1>
+      <p class="text-xl md:text-2xl opacity-90 max-w-4xl mx-auto mb-10">
+        Более 120 объектов за 2024–2026 годы. Фундаменты, электрика, вентиляция, комплексный ремонт — всё под ключ.
+      </p>
+
+      <div class="flex flex-wrap justify-center gap-3 md:gap-4 mb-12">
+        <button class="filter-btn active" data-type="all">Все проекты</button>
+        <button class="filter-btn" data-type="foundation">Фундамент</button>
+        <button class="filter-btn" data-type="electric">Электрика</button>
+        <button class="filter-btn" data-type="ventilation">Вентиляция</button>
+        <button class="filter-btn" data-type="repair">Отделка / Ремонт</button>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-6 py-16 lg:py-20">
+      <div id="projects-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 xl:gap-10">
+        <!-- Проект 1 -->
+        <div class="project-card group" data-type="foundation">
+          <div class="relative h-64 overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent z-10"></div>
+            <div class="h-full bg-gradient-to-br from-amber-700 to-amber-900 flex items-center justify-center text-white text-8xl">
+              <i class="fas fa-hard-hat"></i>
+            </div>
+          </div>
+          <div class="p-6 md:p-8">
+            <h3 class="text-xl md:text-2xl font-bold mb-3 text-gray-900 group-hover:text-blue-700 transition-colors">
+              Монолитный ленточный фундамент 14×10 м
+            </h3>
+            <p class="text-gray-600 mb-5 line-clamp-3">
+              Утепление XPS, дренажная система, гидроизоляция, отмостка. Бетон М350, двойное армирование.
+            </p>
+            <div class="flex flex-wrap gap-4 text-sm text-gray-500 mb-6">
+              <div><i class="far fa-calendar mr-1"></i>2025</div>
+              <div><i class="fas fa-ruler-combined mr-1"></i>140 м²</div>
+              <div><i class="fas fa-ruble-sign mr-1"></i>≈2.8 млн ₽</div>
+            </div>
+            
+          </div>
+        </div>
+
+        <!-- Проект 2 -->
+        <div class="project-card group" data-type="electric">
+          <div class="relative h-64 overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent z-10"></div>
+            <div class="h-full bg-gradient-to-br from-yellow-600 to-amber-800 flex items-center justify-center text-white text-8xl">
+              <i class="fas fa-bolt"></i>
+            </div>
+          </div>
+          <div class="p-6 md:p-8">
+            <h3 class="text-xl md:text-2xl font-bold mb-3 text-gray-900 group-hover:text-blue-700 transition-colors">
+              Полная электрика + умный дом 180 м²
+            </h3>
+            <p class="text-gray-600 mb-5 line-clamp-3">
+              3-фазный ввод 15 кВт, щит ABB, УЗО на каждую группу, тёплый пол, управление через Larnitech.
+            </p>
+            <div class="flex flex-wrap gap-4 text-sm text-gray-500 mb-6">
+              <div><i class="far fa-calendar mr-1"></i>2025</div>
+              <div><i class="fas fa-ruler-combined mr-1"></i>180 м²</div>
+              <div><i class="fas fa-ruble-sign mr-1"></i>≈1.9 млн ₽</div>
+            </div>
+            
+          </div>
+        </div>
+
+        <!-- Проект 3 -->
+        <div class="project-card group" data-type="ventilation">
+          <div class="relative h-64 overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent z-10"></div>
+            <div class="h-full bg-gradient-to-br from-cyan-600 to-teal-700 flex items-center justify-center text-white text-8xl">
+              <i class="fas fa-wind"></i>
+            </div>
+          </div>
+          <div class="p-6 md:p-8">
+            <h3 class="text-xl md:text-2xl font-bold mb-3 text-gray-900 group-hover:text-blue-700 transition-colors">
+              Приточно-вытяжная с рекуперацией 240 м²
+            </h3>
+            <p class="text-gray-600 mb-5 line-clamp-3">
+              Zehnder ComfoAir Q600, рекуперация 95%, фильтры F7, датчики CO₂, тихая работа <32 дБ.
+            </p>
+            <div class="flex flex-wrap gap-4 text-sm text-gray-500 mb-6">
+              <div><i class="far fa-calendar mr-1"></i>2024</div>
+              <div><i class="fas fa-ruler-combined mr-1"></i>240 м²</div>
+              <div><i class="fas fa-ruble-sign mr-1"></i>≈2.4 млн ₽</div>
+            </div>
+            
+          </div>
+        </div>
+
+        <!-- Проект 4 -->
+        <div class="project-card group" data-type="repair">
+          <div class="relative h-64 overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent z-10"></div>
+            <div class="h-full bg-gradient-to-br from-rose-600 to-pink-700 flex items-center justify-center text-white text-8xl">
+              <i class="fas fa-paint-roller"></i>
+            </div>
+          </div>
+          <div class="p-6 md:p-8">
+            <h3 class="text-xl md:text-2xl font-bold mb-3 text-gray-900 group-hover:text-blue-700 transition-colors">
+              Евроремонт квартиры 95 м² под ключ
+            </h3>
+            <p class="text-gray-600 mb-5 line-clamp-3">
+              Дизайн-проект, демонтаж, выравнивание, штукатурка, натяжные потолки, ламинат 43 класс, сантехника Grohe.
+            </p>
+            <div class="flex flex-wrap gap-4 text-sm text-gray-500 mb-6">
+              <div><i class="far fa-calendar mr-1"></i>2025</div>
+              <div><i class="fas fa-ruler-combined mr-1"></i>95 м²</div>
+              <div><i class="fas fa-ruble-sign mr-1"></i>≈3.6 млн ₽</div>
+            </div>
+            
+          </div>
+        </div>
+
+        <!-- Проект 5 -->
+        <div class="project-card group" data-type="foundation">
+          <div class="relative h-64 overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent z-10"></div>
+            <div class="h-full bg-gradient-to-br from-indigo-600 to-blue-800 flex items-center justify-center text-white text-8xl">
+              <i class="fas fa-building"></i>
+            </div>
+          </div>
+          <div class="p-6 md:p-8">
+            <h3 class="text-xl md:text-2xl font-bold mb-3 text-gray-900 group-hover:text-blue-700 transition-colors">
+              Свайно-винтовой фундамент под баню 6×6 м
+            </h3>
+            <p class="text-gray-600 mb-5 line-clamp-3">
+              24 сваи Ø108 мм, длина 2.5–3 м, обвязка швеллером 16П, антикор, без бетонирования.
+            </p>
+            <div class="flex flex-wrap gap-4 text-sm text-gray-500 mb-6">
+              <div><i class="far fa-calendar mr-1"></i>2024</div>
+              <div><i class="fas fa-ruler-combined mr-1"></i>36 м²</div>
+              <div><i class="fas fa-ruble-sign mr-1"></i>≈520 тыс. ₽</div>
+            </div>
+            
+          </div>
+        </div>
+
+        <!-- Проект 6 -->
+        <div class="project-card group" data-type="electric">
+          <div class="relative h-64 overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent z-10"></div>
+            <div class="h-full bg-gradient-to-br from-violet-600 to-purple-800 flex items-center justify-center text-white text-8xl">
+              <i class="fas fa-lightbulb"></i>
+            </div>
+          </div>
+          <div class="p-6 md:p-8">
+            <h3 class="text-xl md:text-2xl font-bold mb-3 text-gray-900 group-hover:text-blue-700 transition-colors">
+              Умный дом + электрика в коттедже 220 м²
+            </h3>
+            <p class="text-gray-600 mb-5 line-clamp-3">
+              KNX + Larnitech, 180 точек света, сценарии, мультирум, видеонаблюдение, энергомониторинг.
+            </p>
+            <div class="flex flex-wrap gap-4 text-sm text-gray-500 mb-6">
+              <div><i class="far fa-calendar mr-1"></i>2025</div>
+              <div><i class="fas fa-ruler-combined mr-1"></i>220 м²</div>
+              <div><i class="fas fa-ruble-sign mr-1"></i>≈5.2 млн ₽</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+</main>
+
+<footer class="bg-gradient-to-r from-emerald-800 to-teal-700 text-white py-8 text-center mt-auto">
+  <p>Global Welding · Учет СМР · учебный проект · 2026</p>
+</footer>
+
+<script src="script.js"></script>
+<div id="project-modal" class="hidden fixed inset-0 bg-black/60 flex items-center justify-center z-50">
+  <div style="background:white; padding:24px; border-radius:14px; max-width:500px; width:90%;">
+    <h3 id="modal-title" style="font-size:1.4rem; margin-bottom:12px;"></h3>
+    <p id="modal-desc" style="color:#374151;"></p>
+    <button onclick="closeModal()" class="btn-submit" style="margin-top:20px;">Закрыть</button>
+  </div>
+</div>
+<div id="adminModal" class="modal hidden">
+  <div class="modal-content">
+    <h3>Детали заявки</h3>
+
+    <div id="adminModalBody"></div>
+
+    <button onclick="closeAdminModal()" class="btn-small">
+      Закрыть
+    </button>
+  </div>
+</div>
+
+</body>
+</html>
